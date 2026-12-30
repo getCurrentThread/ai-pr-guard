@@ -4,7 +4,7 @@
 
 AI 코딩 에이전트가 **사람의 확인 없이 PR을 올리지 못하게** 하는 저장소 템플릿입니다.
 
-![에이전트가 만든 변경이 먼저 사용자에게서 멈춥니다. 사용자가 diff를 읽고 승인하면 GitHub에 PR로 올라가고, pr-gate를 통과하면 main에 들어갑니다.](docs/overview-animated.svg)
+![에이전트가 만든 변경이 먼저 사용자에게서 멈춥니다. 사용자가 diff를 읽고 승인하면 GitHub에 PR로 올라가고, pr-gate를 통과하면 master에 들어갑니다.](docs/overview-animated.svg)
 
 ## 세 단계로 막습니다
 
@@ -27,11 +27,11 @@ AI 코딩 에이전트가 **사람의 확인 없이 PR을 올리지 못하게** 
    저장소 관리자 권한과 [GitHub CLI](https://cli.github.com)가 필요합니다.
 
    ```sh
-   scripts/protect-main.sh OWNER/REPO      # 혼자 쓸 때
-   scripts/protect-main.sh OWNER/REPO 1    # 다른 사람의 승인 1개를 요구할 때
+   scripts/protect-master.sh OWNER/REPO      # 혼자 쓸 때
+   scripts/protect-master.sh OWNER/REPO 1    # 다른 사람의 승인 1개를 요구할 때
    ```
 
-![브랜치 보호를 켜면 main으로 직접 push하는 것은 막히고, pr-gate를 통과한 PR만 들어갑니다.](docs/protect-main-animated.svg)
+![브랜치 보호를 켜면 master로 직접 push하는 것은 막히고, pr-gate를 통과한 PR만 들어갑니다.](docs/protect-master-animated.svg)
 
 켜고 나면 기본 브랜치에 직접 push할 수 없습니다. 끄려면 저장소의 Settings → Rules → Rulesets에서 지웁니다.
 

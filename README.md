@@ -4,7 +4,7 @@ English | [한국어](README.ko.md)
 
 A repository template that keeps AI coding agents from opening a pull request **before a person has checked it**.
 
-![A change travels from the agent to you and stops. You read the diff and approve it. It then goes to GitHub as a pull request, the pr-gate check opens the barrier, and the change reaches main.](docs/overview-animated.svg)
+![A change travels from the agent to you and stops. You read the diff and approve it. It then goes to GitHub as a pull request, the pr-gate check opens the barrier, and the change reaches master.](docs/overview-animated.svg)
 
 ## Three layers
 
@@ -27,11 +27,11 @@ A repository template that keeps AI coding agents from opening a pull request **
    You need admin rights on the repository and the [GitHub CLI](https://cli.github.com).
 
    ```sh
-   scripts/protect-main.sh OWNER/REPO      # when you work alone
-   scripts/protect-main.sh OWNER/REPO 1    # to require one approval from someone else
+   scripts/protect-master.sh OWNER/REPO      # when you work alone
+   scripts/protect-master.sh OWNER/REPO 1    # to require one approval from someone else
    ```
 
-![With branch protection on, a direct push to main is blocked, and a pull request with a passing pr-gate goes through.](docs/protect-main-animated.svg)
+![With branch protection on, a direct push to master is blocked, and a pull request with a passing pr-gate goes through.](docs/protect-master-animated.svg)
 
 To turn it off, delete the ruleset under Settings → Rules → Rulesets.
 

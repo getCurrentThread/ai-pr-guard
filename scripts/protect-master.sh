@@ -1,9 +1,9 @@
 #!/bin/sh
 # Protect the default branch: require a pull request and a passing pr-gate, forbid force pushes and deletion.
-# Usage: scripts/protect-main.sh OWNER/REPO [required approvals, default 0]
+# Usage: scripts/protect-master.sh OWNER/REPO [required approvals, default 0]
 # Keep 0 when you work alone: you cannot approve your own pull request.
 set -eu
-repo=${1:?usage: scripts/protect-main.sh OWNER/REPO [approvals]}
+repo=${1:?usage: scripts/protect-master.sh OWNER/REPO [approvals]}
 approvals=${2:-0}
 case "$approvals" in ''|*[!0-9]*) echo "approvals must be a number" >&2; exit 1 ;; esac
 
