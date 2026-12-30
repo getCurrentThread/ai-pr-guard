@@ -4,7 +4,7 @@
 
 AI 코딩 에이전트가 **사람의 확인 없이 PR을 올리지 못하게** 하는 저장소 템플릿입니다.
 
-![에이전트가 만든 변경이 먼저 사용자에게서 멈춥니다. 사용자가 diff를 읽고 승인하면 GitHub에 PR로 올라가고, pr-gate를 통과하면 master에 들어갑니다.](docs/overview-animated.svg)
+![에이전트가 만든 변경이 먼저 사용자에게서 멈춥니다. 사용자가 diff를 읽고 승인하면 GitHub에 PR로 올라가고, pr-gate를 통과하면 master에 들어갑니다.](docs/overview-animated.ko.svg)
 
 ## 세 단계로 막습니다
 
@@ -16,7 +16,7 @@ AI 코딩 에이전트가 **사람의 확인 없이 PR을 올리지 못하게** 
 
 ## pr-gate가 보는 것
 
-![PR 본문의 항목이 하나씩 체크되고 검증 항목이 채워집니다. 모두 채워지기 전에는 pr-gate가 실패하고, 채워지면 통과합니다.](docs/pr-gate-animated.svg)
+![PR 본문의 항목이 하나씩 체크되고 검증 항목이 채워집니다. 모두 채워지기 전에는 pr-gate가 실패하고, 채워지면 통과합니다.](docs/pr-gate-animated.ko.svg)
 
 `pr-gate`는 체크 여부만 봅니다. 정말로 읽었는지는 알 수 없으므로 리뷰를 대신하지 않습니다.
 
@@ -31,7 +31,7 @@ AI 코딩 에이전트가 **사람의 확인 없이 PR을 올리지 못하게** 
    scripts/protect-master.sh OWNER/REPO 1    # 다른 사람의 승인 1개를 요구할 때
    ```
 
-![브랜치 보호를 켜면 master로 직접 push하는 것은 막히고, pr-gate를 통과한 PR만 들어갑니다.](docs/protect-master-animated.svg)
+![브랜치 보호를 켜면 master로 직접 push하는 것은 막히고, pr-gate를 통과한 PR만 들어갑니다.](docs/protect-master-animated.ko.svg)
 
 켜고 나면 기본 브랜치에 직접 push할 수 없습니다. 끄려면 저장소의 Settings → Rules → Rulesets에서 지웁니다.
 

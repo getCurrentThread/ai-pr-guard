@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="t d">
+<title id="t">pr-gate가 확인하는 것</title>
+<desc id="d">애니메이션. PR 본문의 항목이 하나씩 체크되고 검증 항목이 채워진다. 그전까지 pr-gate는 실패 상태이고 차단봉은 내려가 있다. 모두 채워지면 pr-gate가 통과하고 차단봉이 열린다.</desc>
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--box:#fff;--line:#d0d7de;--ink:#1f2328;--muted:#59636e;--kit:#0969da;--kit-soft:#ddf4ff;--ok:#1a7f37;--ok-soft:#dafbe1;--stop:#cf222e;--warn:#9a6700;--warn-soft:#fff8c5;--guard:#8c959f;--hat:#eac54f;--wb:#d0d7de}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--panel:#151b23;--box:#0d1117;--line:#3d444d;--ink:#f0f6fc;--muted:#9198a1;--kit:#1f6feb;--kit-soft:#111d2e;--ok:#238636;--ok-soft:#12261e;--stop:#f85149;--warn:#d29922;--warn-soft:#272115;--guard:#656c76;--hat:#bb8009;--wb:#3d444d}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans",Helvetica,Arial,sans-serif;font-size:12.5px;fill:var(--muted)}
+.h{font-size:20px;font-weight:700;fill:var(--ink)}
+.t{font-size:14.5px;font-weight:600;fill:var(--ink)}
+.say{font-size:13px;fill:var(--ink)}
+.m{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.cap2{font-size:10.5px;font-weight:700;letter-spacing:1.2px;fill:var(--ink)}
+.stampt{font-size:11px;font-weight:700;letter-spacing:.8px;fill:var(--ok)}
+.bg{fill:var(--bg)}
+.panel{fill:var(--panel);stroke:var(--line)}
+.gr{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
+.ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:1.5}
+.arm{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.face{fill:var(--box);stroke:var(--ink);stroke-width:2}
+.eye,.hair{fill:var(--ink)}
+.gb{fill:var(--guard);stroke:var(--ink);stroke-width:2}
+.hatc{fill:var(--hat);stroke:var(--ink);stroke-width:2}
+.pp{fill:var(--box);stroke:var(--ink);stroke-width:1.75}
+.stripe{fill:none;stroke:var(--stop);stroke-width:8}
+.stamp{fill:var(--ok-soft);stroke:var(--ok);stroke-width:2}
+.chk{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.lph{fill:var(--warn)}
+.goh{fill:var(--kit)}
+:root{--stop-soft:#ffebe9}
+@media (prefers-color-scheme:dark){:root{--stop-soft:#25171c}}
+.kitp{fill:var(--kit-soft);stroke:var(--kit)}
+.stampx{fill:var(--stop-soft);stroke:var(--stop);stroke-width:2}
+.stopt{font-size:11px;font-weight:700;letter-spacing:.8px;fill:var(--stop)}
+.g2h{fill:var(--muted)}
+.flow{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-dasharray:5 7;marker-end:url(#g2);animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-12}}
+/* one loop of 12 s: the body fills up, then the barrier opens */
+.an{animation:12s infinite both}
+.chk{stroke-width:3}
+#k0{animation-name:k0}
+@keyframes k0{0%,10%{opacity:0}12%,96%{opacity:1}100%{opacity:0}}
+#k1{animation-name:k1}
+@keyframes k1{0%,20%{opacity:0}22%,96%{opacity:1}100%{opacity:0}}
+#k2{animation-name:k2}
+@keyframes k2{0%,30%{opacity:0}32%,96%{opacity:1}100%{opacity:0}}
+#k3{animation-name:k3}
+@keyframes k3{0%,40%{opacity:0}42%,96%{opacity:1}100%{opacity:0}}
+#v{animation-name:v}
+#f{opacity:0;animation-name:f}
+#s{animation-name:s}
+#cl{fill:var(--ok);animation-name:cl}
+#cb{transform-origin:756px 226px;transform:rotate(-62deg);animation-name:cb}
+@keyframes v{0%,50%{opacity:0}53%,96%{opacity:1}100%{opacity:0}}
+@keyframes f{0%,57%{opacity:1}59%,97%{opacity:0}100%{opacity:1}}
+@keyframes s{0%,58%{opacity:0;transform:scale(1.8)}61%,96%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes cl{0%,59%{fill:var(--stop)}61%,96%{fill:var(--ok)}100%{fill:var(--stop)}}
+@keyframes cb{0%,62%{transform:rotate(0deg)}68%,95%{transform:rotate(-62deg)}100%{transform:rotate(0deg)}}
+@media (prefers-reduced-motion:reduce){.an,.flow{animation:none!important}}
+</style>
+<defs>
+<marker id="g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="g2h" d="M0 0L10 5L0 10z"/></marker>
+<!-- the cast: each stands on its own origin -->
+<g id="guard">
+<rect class="face" x="-19" y="-78" width="38" height="30" rx="10"/>
+<path class="gb" d="M-19 -68v-2a10 10 0 0 1 10-10h18a10 10 0 0 1 10 10v2z"/>
+<rect class="gb" x="-25" y="-70" width="50" height="5" rx="2.5"/>
+<circle class="eye" cx="-7" cy="-59" r="2.8"/>
+<circle class="eye" cx="7" cy="-59" r="2.8"/>
+<path class="ln" d="M-5 -53H5"/>
+<path class="arm" d="M-17 -38q-11 5 -9 18M17 -38q11 5 9 18"/>
+<rect class="gb" x="-17" y="-46" width="34" height="32" rx="8"/>
+<circle class="hatc" cx="-7" cy="-36" r="4"/>
+<rect class="gb" x="-13" y="-14" width="9" height="14" rx="3"/>
+<rect class="gb" x="4" y="-14" width="9" height="14" rx="3"/>
+</g>
+</defs>
+
+<rect class="bg" width="960" height="340" rx="8"/>
+<text class="h" x="20" y="44">pr-gate는 PR 본문을 읽습니다</text>
+<text x="20" y="66">본문을 고칠 때마다 필수 항목과 검증 내용을 다시 확인합니다.</text>
+
+<rect class="pp" x="20" y="84" width="500" height="236" rx="10"/>
+<text class="cap2" x="44" y="110">PR 본문</text>
+<rect class="pp" x="44" y="123" width="17" height="17" rx="3"/><path id="k0" class="chk an" d="M48 132l4 4l7 -9"/><text class="say" x="74" y="136">AI의 도움을 받았습니다.</text>
+<rect class="pp" x="44" y="153" width="17" height="17" rx="3"/><path id="k1" class="chk an" d="M48 162l4 4l7 -9"/><text class="say" x="74" y="166">바뀐 줄을 모두 직접 읽었고 설명할 수 있습니다.</text>
+<rect class="pp" x="44" y="183" width="17" height="17" rx="3"/><path id="k2" class="chk an" d="M48 192l4 4l7 -9"/><text class="say" x="74" y="196">아래에 적은 검사를 직접 실행했습니다.</text>
+<rect class="pp" x="44" y="213" width="17" height="17" rx="3"/><path id="k3" class="chk an" d="M48 222l4 4l7 -9"/><text class="say" x="74" y="226">중복되는 이슈나 PR이 없는지 확인했습니다.</text>
+<text class="t" x="44" y="264">검증</text>
+<rect class="panel" x="44" y="274" width="452" height="30" rx="6"/>
+<text id="v" class="m say an" x="56" y="294">make test: 12개 통과, lint는 실행 안 함</text>
+
+<rect class="kitp" x="560" y="84" width="380" height="236" rx="12"/>
+<path class="gr" d="M576 280H924"/>
+<path class="flow" d="M526 200H640"/>
+<use href="#guard" x="696" y="280"/>
+<rect class="gb" x="750" y="224" width="12" height="56" rx="3"/>
+<circle id="cl" class="an" cx="756" cy="213" r="7"/>
+<circle class="ln thin" cx="756" cy="213" r="7"/>
+<g id="cb" class="an">
+<rect class="pp" x="754" y="221" width="92" height="10" rx="5"/>
+<path class="stripe" d="M774 222v8M794 222v8M814 222v8M834 222v8"/>
+</g>
+<text x="726" y="302" text-anchor="middle">pr-gate</text>
+<g transform="translate(840 130)"><g id="f" class="an"><rect class="stampx" x="-42" y="-10" width="84" height="20" rx="4"/><text class="stopt" x="0" y="4" text-anchor="middle">실패</text></g><g id="s" class="an"><rect class="stamp" x="-42" y="-10" width="84" height="20" rx="4"/><text class="stampt" x="0" y="4" text-anchor="middle">통과</text></g></g>
+</svg>
