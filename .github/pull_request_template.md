@@ -1,22 +1,22 @@
-<!-- 제목과 gate: 표시는 지우지 마세요. pr-gate 검사가 이 표시를 읽습니다. -->
+<!-- Keep the headings and the gate: markers. The pr-gate check reads them. -->
 
-## 문제와 결과
+## Problem and result
 
-<!-- 무엇이 문제였고, 이 PR로 무엇이 달라지나요? 관련 이슈도 링크해 주세요. -->
+<!-- What was wrong, and what does this pull request change? Link related issues. -->
 
-## AI 사용 여부
-<!-- 하나만 체크하세요. -->
+## Use of AI
+<!-- Tick exactly one. -->
 
-- [ ] AI를 쓰지 않았습니다. <!-- gate:ai-no -->
-- [ ] AI의 도움을 받았습니다. <!-- gate:ai-yes -->
+- [ ] I did not use AI. <!-- gate:ai-no -->
+- [ ] AI helped me. <!-- gate:ai-yes -->
 
-## 제출자 확인
-<!-- 사람이 직접 확인하고 체크하세요. -->
+## Confirmed by the submitter
+<!-- A person checks these and ticks them. -->
 
-- [ ] 바뀐 줄을 모두 직접 읽었고 설명할 수 있습니다. <!-- gate:read -->
-- [ ] 아래에 적은 검사를 직접 실행했습니다. <!-- gate:ran -->
-- [ ] 중복되는 이슈나 PR이 없는지 확인했습니다. <!-- gate:dup -->
+- [ ] I read every changed line and can explain it. <!-- gate:read -->
+- [ ] I ran the checks listed below myself. <!-- gate:ran -->
+- [ ] I looked for duplicate issues and pull requests. <!-- gate:dup -->
 
-## 검증 <!-- gate:validation -->
+## Validation <!-- gate:validation -->
 
-<!-- 실행한 명령과 실제 결과를 적으세요. 실패한 것과 실행하지 않은 것도 적으세요. -->
+<!-- The commands you ran and their real results, including what failed and what was not run. -->

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="t d">
+<title id="t">What branch protection changes</title>
+<desc id="d">An animation with two lanes. Above, a direct push to main hits a wall and is stamped blocked. Below, a pull request with a passing pr-gate goes through to main.</desc>
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--box:#fff;--line:#d0d7de;--ink:#1f2328;--muted:#59636e;--kit:#0969da;--kit-soft:#ddf4ff;--ok:#1a7f37;--ok-soft:#dafbe1;--stop:#cf222e;--warn:#9a6700;--warn-soft:#fff8c5;--guard:#8c959f;--hat:#eac54f;--wb:#d0d7de}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--panel:#151b23;--box:#0d1117;--line:#3d444d;--ink:#f0f6fc;--muted:#9198a1;--kit:#1f6feb;--kit-soft:#111d2e;--ok:#238636;--ok-soft:#12261e;--stop:#f85149;--warn:#d29922;--warn-soft:#272115;--guard:#656c76;--hat:#bb8009;--wb:#3d444d}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;font-size:12.5px;fill:var(--muted)}
+.h{font-size:20px;font-weight:700;fill:var(--ink)}
+.t{font-size:14.5px;font-weight:600;fill:var(--ink)}
+.m{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.stampt{font-size:11px;font-weight:700;letter-spacing:.8px;fill:var(--ok)}
+.bg{fill:var(--bg)}
+.panel{fill:var(--panel);stroke:var(--line)}
+.ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:1.5}
+.pp{fill:var(--box);stroke:var(--ink);stroke-width:1.75}
+.bk{fill:var(--kit-soft);stroke:var(--ink);stroke-width:1.75}
+.stamp{fill:var(--ok-soft);stroke:var(--ok);stroke-width:2}
+.lph{fill:var(--warn)}
+.goh{fill:var(--kit)}
+:root{--stop-soft:#ffebe9}
+@media (prefers-color-scheme:dark){:root{--stop-soft:#25171c}}
+.stampx{fill:var(--stop-soft);stroke:var(--stop);stroke-width:2}
+.stopt{font-size:11px;font-weight:700;letter-spacing:.8px;fill:var(--stop)}
+.cut{fill:none;stroke:var(--stop);stroke-width:3;stroke-linecap:round}
+.g2h{fill:var(--muted)}
+.flow{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-dasharray:5 7;marker-end:url(#g2);animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-12}}
+/* one loop of 10 s: a direct push bounces, a pull request goes through */
+.an{animation:10s infinite both}
+#a{transform:translate(570px,138px);animation-name:a}
+#x{animation-name:x}
+#b{transform:translate(570px,256px);animation-name:b}
+#o{animation-name:o}
+#m{transform-origin:850px 256px;animation-name:m}
+@keyframes a{0%,3%{opacity:0;transform:translate(230px,138px)}6%{opacity:1;transform:translate(230px,138px)}22%{opacity:1;transform:translate(612px,138px)}26%,44%{opacity:1;transform:translate(570px,138px)}49%,100%{opacity:0;transform:translate(570px,138px)}}
+@keyframes x{0%,22%{opacity:0;transform:rotate(-10deg) scale(2)}26%,100%{opacity:1;transform:rotate(-10deg) scale(1)}}
+@keyframes b{0%,46%{opacity:0;transform:translate(230px,256px)}50%{opacity:1;transform:translate(230px,256px)}62%,72%{opacity:1;transform:translate(470px,256px)}86%{opacity:1;transform:translate(800px,256px)}90%,100%{opacity:0;transform:translate(846px,256px)}}
+@keyframes o{0%,64%{opacity:0;transform:rotate(-10deg) scale(2)}68%,100%{opacity:1;transform:rotate(-10deg) scale(1)}}
+@keyframes m{0%,87%,97%,100%{transform:scale(1)}92%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.an,.flow{animation:none!important}}
+</style>
+<defs>
+<marker id="g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="g2h" d="M0 0L10 5L0 10z"/></marker>
+<!-- the cast: each stands on its own origin -->
+<g id="paper">
+<rect class="pp" x="-17" y="-22" width="34" height="44" rx="3"/>
+<path class="ln thin" d="M-10 -12H10M-10 -4H10M-10 4H10M-10 12H3"/>
+</g>
+<g id="book">
+<rect class="bk" x="-20" y="-28" width="40" height="28" rx="3"/>
+<path class="ln thin" d="M-12 -28V0M-6 -20H13M-6 -13H13M-6 -6H6"/>
+</g>
+</defs>
+
+<rect class="bg" width="960" height="330" rx="8"/>
+<text class="h" x="20" y="44">With branch protection on</text>
+<text x="20" y="66">The only way into main is a pull request that passes pr-gate.</text>
+
+<rect class="panel" x="20" y="84" width="920" height="108" rx="12"/>
+<rect class="panel" x="20" y="202" width="920" height="108" rx="12"/>
+<text class="t" x="40" y="134">Direct push</text>
+<text class="m" x="40" y="154">git push origin main</text>
+<text class="t" x="40" y="252">Pull request</text>
+<text x="40" y="272">with a passing pr-gate</text>
+<path class="flow" d="M210 138H620"/>
+<path class="flow" d="M210 256H800"/>
+<rect class="stampx" x="636" y="96" width="18" height="84" rx="4"/>
+<path class="cut" d="M639 120l12 -12M639 144l12 -12M639 168l12 -12"/>
+<g transform="translate(850 152)"><use href="#book"/></g><text class="m" x="850" y="172" text-anchor="middle">main</text>
+<g id="m" class="an"><use href="#book" x="850" y="270"/></g><text class="m" x="850" y="290" text-anchor="middle">main</text>
+<g id="a" class="an"><use href="#paper"/><g id="x" class="an"><rect class="stampx" x="-37" y="-10" width="74" height="20" rx="4"/><text class="stopt" x="0" y="4" text-anchor="middle">BLOCKED</text></g></g>
+<g id="b" class="an"><use href="#paper"/><g id="o" class="an"><rect class="stamp" x="-37" y="-10" width="74" height="20" rx="4"/><text class="stampt" x="0" y="4" text-anchor="middle">PASSING</text></g></g>
+</svg>

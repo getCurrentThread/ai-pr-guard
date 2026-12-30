@@ -1,23 +1,23 @@
-# 에이전트 규칙
+# Agent rules
 
-이 저장소에서 작업하는 모든 코딩 에이전트는 아래 규칙을 따른다.
+Every coding agent that works in this repository follows these rules.
 
-## PR을 올리기 전
+## Before a pull request
 
-1. 열린 이슈와 PR, 닫힌 이슈와 PR을 먼저 검색한다. 이미 다루는 것이 있으면 새로 만들지 말고 사용자에게 알린다.
-2. 최종 diff와 PR 제목, 본문을 사용자에게 보여준다.
-3. **사용자가 그 diff를 보고 명시적으로 승인하기 전에는 push하거나 PR을 만들지 않는다.** 처음에 "PR 올려줘"라고 한 것은 이 승인이 아니다.
-4. 승인을 받은 뒤 내용이 바뀌면 다시 보여주고 다시 승인받는다.
+1. Search open and closed issues and pull requests first. If one already covers the change, tell the user instead of opening another.
+2. Show the user the final diff, the title and the body of the pull request.
+3. **Do not push or open a pull request until the user has seen that diff and explicitly approved it.** An earlier "open a PR" is not that approval.
+4. If anything changes after the approval, show it again and ask again.
 
-## PR 본문
+## The pull request body
 
-- `.github/pull_request_template.md`의 제목과 `gate:` 표시를 지우거나 바꾸지 않는다.
-- "직접 읽었다", "직접 실행했다" 항목은 사람만 확인할 수 있다. 사용자가 그렇다고 말한 경우에만 체크한다.
-- 실행하지 않은 테스트를 통과했다고 쓰지 않는다. 실패한 것과 실행하지 않은 것도 적는다.
-- AI 사용 여부를 숨기지 않는다.
+- Keep the headings and the `gate:` markers of `.github/pull_request_template.md`.
+- Only a person can confirm "I read it" and "I ran it". Tick those boxes only when the user has said so.
+- Never claim that a test passed if it was not run. List what failed and what was not run.
+- Never hide the use of AI.
 
-## 하지 않는 것
+## Never
 
-- 권한 확인, 훅, CI 검사를 우회하지 않는다.
-- PR을 직접 병합하지 않는다.
-- 리뷰가 시작된 브랜치에 force push하지 않는다.
+- Work around a permission prompt, a hook or a CI check.
+- Merge a pull request.
+- Force-push a branch once its review has started.

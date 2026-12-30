@@ -1,12 +1,12 @@
-"""PR 본문의 필수 항목을 검사한다. 본문은 환경 변수 PR_BODY로 받는다."""
+"""Check the required parts of a pull request body, given in the environment variable PR_BODY."""
 import os
 import re
 import sys
 
 REQUIRED = {
-    "read": "바뀐 줄을 모두 직접 읽었다는 확인",
-    "ran": "검사를 직접 실행했다는 확인",
-    "dup": "중복 이슈와 PR 확인",
+    "read": "I read every changed line",
+    "ran": "I ran the checks myself",
+    "dup": "I looked for duplicates",
 }
 
 
@@ -16,13 +16,13 @@ def checked(body, gate):
 
 def problems(body):
     body = (body or "").replace("\r\n", "\n")
-    found = [f"체크되지 않음: {label}" for gate, label in REQUIRED.items() if not checked(body, gate)]
+    found = [f"Not ticked: {label}" for gate, label in REQUIRED.items() if not checked(body, gate)]
     if checked(body, "ai-no") == checked(body, "ai-yes"):
-        found.append("AI 사용 여부는 하나만 체크해야 합니다")
+        found.append("Use of AI: tick exactly one box")
     section = re.search(r"^## .*<!-- gate:validation -->[^\n]*\n(.*?)(?=^## |\Z)", body, re.M | re.S)
     text = re.sub(r"<!--.*?-->", "", section.group(1), flags=re.S).strip() if section else ""
     if not text:
-        found.append("검증 항목이 비어 있습니다")
+        found.append("The Validation section is empty")
     return found
 
 
@@ -32,4 +32,4 @@ if __name__ == "__main__":
         print(f"::error::{item}")
     if result:
         sys.exit(1)
-    print("PR 본문의 필수 항목이 모두 채워졌습니다.")
+    print("Every required part of the pull request body is filled in.")

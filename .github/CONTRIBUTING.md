@@ -1,11 +1,11 @@
-# 기여 안내
+# Contributing
 
-AI 도구를 써도 됩니다. 다만 **PR의 책임은 제출하는 사람에게 있습니다.**
+AI tools are welcome, but **the person who submits a pull request is responsible for it.**
 
-- 바뀐 줄을 모두 직접 읽고, 리뷰 질문에 스스로 답할 수 있어야 합니다.
-- 검사와 테스트를 직접 실행하고, 실제 결과를 적어 주세요.
-- PR 하나에는 문제 하나만 담아 주세요.
-- 비슷한 이슈나 PR이 있는지 먼저 찾아봐 주세요.
-- AI를 썼다면 PR 본문에 밝혀 주세요.
+- Read every changed line yourself, and be able to answer review questions about it.
+- Run the checks and tests yourself, and report what really happened.
+- Keep each pull request to one problem.
+- Look for an existing issue or pull request first.
+- If you used AI, say so in the pull request.
 
-PR 템플릿의 필수 항목이 비어 있으면 `pr-gate` 검사가 실패합니다. 본문을 고치면 자동으로 다시 검사합니다.
+The `pr-gate` check fails while a required part of the pull request template is empty. It runs again when you edit the body.

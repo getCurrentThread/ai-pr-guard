@@ -1,41 +1,54 @@
 # ai-pr-guard
 
-AI 코딩 에이전트가 **사람의 확인 없이 PR을 올리지 못하게** 하는 저장소 템플릿입니다.
+English | [한국어](README.ko.md)
 
-## 세 단계로 막습니다
+A repository template that keeps AI coding agents from opening a pull request **before a person has checked it**.
 
-| 단계 | 파일 | 하는 일 | 한계 |
+![A change travels from the agent to you and stops. You read the diff and approve it. It then goes to GitHub as a pull request, the pr-gate check opens the barrier, and the change reaches main.](docs/overview-animated.svg)
+
+## Three layers
+
+| Layer | Files | What it does | Limit |
 |---|---|---|---|
-| 1. 규칙 | `AGENTS.md`, `CLAUDE.md` | diff를 보여주고 승인받은 뒤에만 PR을 만들게 함 | 에이전트가 놓칠 수 있음 |
-| 2. 권한 | `.claude/settings.json` | push와 PR 생성 전에 확인을 받고, 병합은 막음 | Claude Code에만 적용. 명령 형태로 거르므로 우회할 수 있음 |
-| 3. GitHub | `pr-gate`, 브랜치 보호 | 필수 항목이 빈 PR은 병합하지 못하게 함 | PR 생성 자체는 막지 못함 |
+| 1. Rules | `AGENTS.md`, `CLAUDE.md` | Tells the agent to show you the diff and wait for your approval | An agent can miss a rule |
+| 2. Permissions | `.claude/settings.json` | Asks you before a push or a new pull request, and denies merging | Claude Code only. It matches command patterns, so it can be bypassed |
+| 3. GitHub | `pr-gate`, branch protection | Blocks the merge of a pull request whose required parts are empty | It cannot stop a pull request from being opened |
 
-`pr-gate`는 체크 여부만 봅니다. 정말로 읽었는지는 알 수 없으므로 리뷰를 대신하지 않습니다.
+## What pr-gate checks
 
-## 새 저장소에 쓰기
+![The boxes of a pull request body are ticked one by one and the Validation section is filled in. pr-gate is failing until everything is filled in, then it passes and the barrier opens.](docs/pr-gate-animated.svg)
 
-1. 이 페이지에서 **Use this template**을 눌러 저장소를 만듭니다.
-2. 브랜치 보호를 켭니다. 이 설정은 템플릿으로 복사되지 않아 저장소마다 한 번 실행해야 합니다.
-   저장소 관리자 권한과 [GitHub CLI](https://cli.github.com)가 필요합니다.
+`pr-gate` only sees that the boxes are ticked. It cannot know whether someone really read the code, so it does not replace a review.
+
+## Use it for a new repository
+
+1. Press **Use this template** on this page and create your repository.
+2. Turn on branch protection. A template does not copy this setting, so run the script once for each repository.
+   You need admin rights on the repository and the [GitHub CLI](https://cli.github.com).
 
    ```sh
-   scripts/protect-main.sh OWNER/REPO      # 혼자 쓸 때
-   scripts/protect-main.sh OWNER/REPO 1    # 다른 사람의 승인 1개를 요구할 때
+   scripts/protect-main.sh OWNER/REPO      # when you work alone
+   scripts/protect-main.sh OWNER/REPO 1    # to require one approval from someone else
    ```
 
-   켜고 나면 기본 브랜치에 직접 push할 수 없습니다. 끄려면 저장소의 Settings → Rules → Rulesets에서 지웁니다.
+![With branch protection on, a direct push to main is blocked, and a pull request with a passing pr-gate goes through.](docs/protect-main-animated.svg)
 
-## 기존 저장소에 쓰기
+To turn it off, delete the ruleset under Settings → Rules → Rulesets.
 
-`AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.github/`, `scripts/`를 복사합니다.
-같은 이름의 파일이 있으면 덮어쓰지 말고 내용을 합치세요. `pr-gate`는 기본 브랜치에 들어간 뒤부터 동작합니다.
+## Add it to an existing repository
 
-## 바꾸기
+Copy `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.github/` and `scripts/`. If a file already exists, merge the
+two instead of overwriting yours. `pr-gate` starts working once it is on the default branch.
 
-- 필수 체크 항목: `.github/pull_request_template.md`의 `gate:` 표시와 `.github/scripts/check_pr.py`의 `REQUIRED`를 함께 고칩니다.
-- 확인 없이 허용할 명령: `.claude/settings.json`의 `ask`에서 지웁니다.
-- Dependabot PR은 검사를 건너뜁니다. `.github/workflows/pr-gate.yml`에서 바꿀 수 있습니다.
+The `*.ko.md` files are Korean translations. Delete them if you do not need them, along with the Korean template's name in
+`tests/test_check_pr.py`. To use the Korean pull request template, replace `.github/pull_request_template.md` with it.
 
-테스트: `python3 -m unittest discover tests`
+## Change it
 
-[Strata](https://github.com/Niko1221/Strata)의 기여 규칙에서 아이디어를 얻었습니다.
+- **Required boxes:** edit the `gate:` markers in `.github/pull_request_template.md` together with `REQUIRED` in `.github/scripts/check_pr.py`.
+- **Commands that need no prompt:** remove them from `ask` in `.claude/settings.json`.
+- **Dependabot:** its pull requests skip the check. Change that in `.github/workflows/pr-gate.yml`.
+
+Run the tests with `python3 -m unittest discover tests`.
+
+The idea comes from the contribution rules of [Strata](https://github.com/Niko1221/Strata).

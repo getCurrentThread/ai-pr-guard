@@ -1,7 +1,7 @@
 name: pr-gate
 
-# pull_request_target: 검사 코드를 PR이 아니라 기본 브랜치에서 가져오므로, PR이 검사를 고쳐 통과할 수 없다.
-# 이 작업에서 PR의 코드를 체크아웃하거나 실행하지 말 것.
+# pull_request_target takes the check from the default branch, so a pull request cannot edit the check to pass it.
+# Never check out or run the pull request's own code in this job.
 on:
   pull_request_target:
     types: [opened, edited, reopened, synchronize, ready_for_review]
@@ -18,7 +18,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
-      - name: PR 본문 검사
+      - name: Check the pull request body
         if: github.event.pull_request.user.login != 'dependabot[bot]'
         env:
           PR_BODY: ${{ github.event.pull_request.body }}

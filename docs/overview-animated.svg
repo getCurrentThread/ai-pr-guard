@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" role="img" aria-labelledby="t d">
+<title id="t">How ai-pr-guard holds a pull request</title>
+<desc id="d">An animation. The agent carries a change to you and stops. You read the diff and stamp it approved. Only then does it travel on to GitHub as a pull request, where the pr-gate check opens the barrier, and the change reaches the main branch.</desc>
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--box:#fff;--line:#d0d7de;--ink:#1f2328;--muted:#59636e;--kit:#0969da;--kit-soft:#ddf4ff;--ok:#1a7f37;--ok-soft:#dafbe1;--stop:#cf222e;--warn:#9a6700;--warn-soft:#fff8c5;--guard:#8c959f;--hat:#eac54f;--wb:#d0d7de}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--panel:#151b23;--box:#0d1117;--line:#3d444d;--ink:#f0f6fc;--muted:#9198a1;--kit:#1f6feb;--kit-soft:#111d2e;--ok:#238636;--ok-soft:#12261e;--stop:#f85149;--warn:#d29922;--warn-soft:#272115;--guard:#656c76;--hat:#bb8009;--wb:#3d444d}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;font-size:12.5px;fill:var(--muted)}
+.h{font-size:20px;font-weight:700;fill:var(--ink)}
+.t{font-size:14.5px;font-weight:600;fill:var(--ink)}
+.say{font-size:13px;fill:var(--ink)}
+.m{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.k{fill:var(--kit);font-weight:600}
+.sm{font-size:11px}
+.stampt{font-size:11px;font-weight:700;letter-spacing:.8px;fill:var(--ok)}
+.bg{fill:var(--bg)}
+.panel{fill:var(--panel);stroke:var(--line)}
+.gr{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
+.ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:1.5}
+.arm{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.face{fill:var(--box);stroke:var(--ink);stroke-width:2}
+.eye,.hair{fill:var(--ink)}
+.kf{fill:var(--kit)}
+.kb{fill:var(--kit);stroke:var(--ink);stroke-width:2}
+.gb{fill:var(--guard);stroke:var(--ink);stroke-width:2}
+.ob{fill:var(--ok);stroke:var(--ink);stroke-width:2}
+.hatc{fill:var(--hat);stroke:var(--ink);stroke-width:2}
+.pp{fill:var(--box);stroke:var(--ink);stroke-width:1.75}
+.bk{fill:var(--kit-soft);stroke:var(--ink);stroke-width:1.75}
+.bub{fill:var(--box);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.stripe{fill:none;stroke:var(--stop);stroke-width:8}
+.stamp{fill:var(--ok-soft);stroke:var(--ok);stroke-width:2}
+.lph{fill:var(--warn)}
+.goh{fill:var(--kit)}
+:root{--stop-soft:#ffebe9}
+@media (prefers-color-scheme:dark){:root{--stop-soft:#25171c}}
+.kitp{fill:var(--kit-soft);stroke:var(--kit)}
+.g2h{fill:var(--muted)}
+.flow{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-dasharray:5 7;marker-end:url(#g2);animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-12}}
+/* one loop of 12 s: a change stops at you, then at pr-gate, then reaches main */
+.an{animation:12s infinite both}
+#p{opacity:0;animation-name:p}
+#ps{animation-name:ps}
+#gl{fill:var(--ok);animation-name:gl}
+#gb{transform-origin:616px 196px;animation-name:gb}
+#q{opacity:0;animation-name:q}
+#mk{transform-origin:876px 236px;animation-name:mk}
+@keyframes p{0%,3%{opacity:0;transform:translate(112px,205px) scale(.4)}7%,10%{opacity:1;transform:translate(112px,205px) scale(1)}20%,42%{opacity:1;transform:translate(262px,205px) scale(1)}56%,68%{opacity:1;transform:translate(500px,205px) scale(1)}84%{opacity:1;transform:translate(830px,205px) scale(1)}88%,100%{opacity:0;transform:translate(876px,225px) scale(.4)}}
+@keyframes ps{0%,36%{opacity:0;transform:rotate(-14deg) scale(2.2)}39%,100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+@keyframes q{0%,20%{opacity:0}22%,35%{opacity:1}37%,100%{opacity:0}}
+@keyframes gl{0%,61%{fill:var(--stop)}63%,84%{fill:var(--ok)}87%,100%{fill:var(--stop)}}
+@keyframes gb{0%,63%{transform:rotate(0deg)}69%,82%{transform:rotate(-62deg)}88%,100%{transform:rotate(0deg)}}
+@keyframes mk{0%,86%,94%,100%{transform:scale(1)}90%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.an,.flow{animation:none!important}}
+</style>
+<defs>
+<marker id="g2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="g2h" d="M0 0L10 5L0 10z"/></marker>
+<!-- the cast: each stands on its own origin -->
+<g id="agent">
+<path class="ln" d="M0 -78V-87"/>
+<circle class="kf" cx="0" cy="-91" r="4"/>
+<rect class="face" x="-19" y="-78" width="38" height="30" rx="10"/>
+<circle class="eye" cx="-7" cy="-64" r="2.8"/>
+<circle class="eye" cx="7" cy="-64" r="2.8"/>
+<path class="ln" d="M-6 -56q6 5 12 0"/>
+<path class="arm" d="M-17 -38q-11 5 -9 18M17 -38q11 5 9 18"/>
+<rect class="kb" x="-17" y="-46" width="34" height="32" rx="8"/>
+<rect class="face" x="-6" y="-40" width="12" height="15" rx="2"/>
+<path class="ln thin" d="M-3 -35H3M-3 -31H3"/>
+<rect class="kb" x="-13" y="-14" width="9" height="14" rx="3"/>
+<rect class="kb" x="4" y="-14" width="9" height="14" rx="3"/>
+</g>
+<g id="guard">
+<rect class="face" x="-19" y="-78" width="38" height="30" rx="10"/>
+<path class="gb" d="M-19 -68v-2a10 10 0 0 1 10-10h18a10 10 0 0 1 10 10v2z"/>
+<rect class="gb" x="-25" y="-70" width="50" height="5" rx="2.5"/>
+<circle class="eye" cx="-7" cy="-59" r="2.8"/>
+<circle class="eye" cx="7" cy="-59" r="2.8"/>
+<path class="ln" d="M-5 -53H5"/>
+<path class="arm" d="M-17 -38q-11 5 -9 18M17 -38q11 5 9 18"/>
+<rect class="gb" x="-17" y="-46" width="34" height="32" rx="8"/>
+<circle class="hatc" cx="-7" cy="-36" r="4"/>
+<rect class="gb" x="-13" y="-14" width="9" height="14" rx="3"/>
+<rect class="gb" x="4" y="-14" width="9" height="14" rx="3"/>
+</g>
+<g id="owner">
+<path class="ob" d="M-17 0v-30a17 17 0 0 1 34 0v30z"/>
+<circle class="face" cx="0" cy="-62" r="14"/>
+<path class="hair" d="M-14 -63a14 14 0 0 1 28 0q-5 -8 -14 -6q-9 -2 -14 6z"/>
+<circle class="eye" cx="-5" cy="-60" r="2.2"/>
+<circle class="eye" cx="5" cy="-60" r="2.2"/>
+<path class="ln" d="M-4 -54q4 3 8 0"/>
+</g>
+<g id="paper">
+<rect class="pp" x="-17" y="-22" width="34" height="44" rx="3"/>
+<path class="ln thin" d="M-10 -12H10M-10 -4H10M-10 4H10M-10 12H3"/>
+</g>
+<g id="book">
+<rect class="bk" x="-20" y="-28" width="40" height="28" rx="3"/>
+<path class="ln thin" d="M-12 -28V0M-6 -20H13M-6 -13H13M-6 -6H6"/>
+</g>
+</defs>
+
+<rect class="bg" width="960" height="350" rx="8"/>
+<text class="h" x="20" y="44">Nothing goes out until you say so</text>
+<text x="20" y="66">The agent stops at you first. GitHub checks again before the merge.</text>
+
+<rect class="kitp" x="180" y="84" width="270" height="246" rx="12"/>
+<text class="t" x="196" y="110">On your computer</text>
+<text x="196" y="128">rules and permission prompts</text>
+<rect class="panel" x="480" y="84" width="460" height="246" rx="12"/>
+<text class="t" x="496" y="110">On GitHub</text>
+<text x="496" y="128">the last check</text>
+<path class="gr" d="M20 250H166M196 250H434M496 250H924"/>
+
+<use href="#agent" x="76" y="250"/>
+<text x="76" y="270" text-anchor="middle">agent</text>
+<use href="#owner" x="340" y="250"/>
+<text x="340" y="270" text-anchor="middle">you</text>
+<g id="q" class="an"><path class="bub" d="M288 138h124a8 8 0 0 1 8 8v16a8 8 0 0 1 -8 8h-58l-8 9l-4 -9h-54a8 8 0 0 1 -8 -8v-16a8 8 0 0 1 8 -8z"/><text class="say" x="350" y="159" text-anchor="middle">reading the diff</text></g>
+<use href="#guard" x="560" y="250"/>
+<rect class="gb" x="610" y="194" width="12" height="56" rx="3"/>
+<circle id="gl" class="an" cx="616" cy="183" r="7"/>
+<circle class="ln thin" cx="616" cy="183" r="7"/>
+<g id="gb" class="an">
+<rect class="pp" x="614" y="191" width="92" height="10" rx="5"/>
+<path class="stripe" d="M634 192v8M654 192v8M674 192v8M694 192v8"/>
+</g>
+<text x="586" y="270" text-anchor="middle">pr-gate</text>
+<g id="mk" class="an"><use href="#book" x="876" y="250"/></g>
+<text class="m" x="876" y="270" text-anchor="middle">main</text>
+
+<path class="flow" d="M122 232H222"/>
+<path class="flow" d="M374 232H522"/>
+<path class="flow" d="M632 232H842"/>
+<text x="196" y="304"><tspan class="m k">AGENTS.md</tspan> show the diff, then wait</text>
+<text x="196" y="320" class="sm"><tspan class="m k">settings.json</tspan> asks before push and PR</text>
+<text x="496" y="304"><tspan class="m k">pr-gate</tspan> fails while the template is not filled in</text>
+<text x="496" y="320" class="sm"><tspan class="m k">protect-main.sh</tspan> no merge until pr-gate passes</text>
+
+<g id="p" class="an"><use href="#paper"/><g id="ps" class="an"><rect class="stamp" x="-39" y="-10" width="78" height="20" rx="4"/><text class="stampt" x="0" y="4" text-anchor="middle">APPROVED</text></g></g>
+</svg>
